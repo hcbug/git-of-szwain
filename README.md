@@ -73,8 +73,8 @@
 ## 📞 联系方式
 
 - **Email**: szwain@126.com
-- **GitHub**: [hcbug](https://github.com/hcbug)
-- **Bilibili**: [洪畅](https://space.bilibili.com/3546923357178301)
+- **GitHub**: [Hong Chang](https://github.com/hcbug)
+- **Bilibili**: [洪畅本人](https://space.bilibili.com/3546923357178301)
 
 ---
 
