@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沭中我爱你 - 更新日志</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../pic/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;} 
+        :root{
+            --primary:#1e4e79;
+            --secondary:#c62828;
+            --accent:#f5a623;
+            --light:#f8f9fa;
+            --dark:#333;
+            --shadow:0 4px 12px rgba(0,0,0,0.1);
+        } 
+        
+        body{
+            font-family:'Roboto','Microsoft YaHei',sans-serif;
+            line-height:1.6;
+            color:#333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            overflow-x:hidden;
+            padding-bottom: 30px;
+        } 
+        
+        header{
+            background:linear-gradient(135deg,var(--primary) 0%,rgb(13,44,74) 100%);
+            color:white;
+            padding:1rem;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:var(--shadow);
+        } 
+        
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 15px;
+        } 
+        
+        .nav-container{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        } 
+        
+        .logo{
+            display:flex;
+            align-items:center;
+        } 
+        
+        .logo-icon{
+            width:40px;
+            height:auto;
+            margin-right:10px;
+        } 
+        
+        .logo-text{
+            font-family:'Noto Serif SC',serif;
+            font-size:1.8rem;
+            font-weight:700;
+            color:white;
+            margin-left:10px;
+            text-shadow:1px 1px 3px rgba(0,0,0,0.3);
+        } 
+        
+        nav ul{
+            display:flex;
+            list-style:none;
+        } 
+        
+        nav ul li{
+            position: relative;
+            margin-left: 1rem;
+            gap: 1.2rem;
+        } 
+        
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            font-size:1.1rem;
+            transition:color 0.3s;
+            position:relative;
+            padding:5px 0;
+            display: block;
+        } 
+        
+        nav ul li a:hover{
+            color:var(--accent);
+        } 
+        
+        nav ul li a::after{
+            content:'';
+            position:absolute;
+            bottom:0;
+            left:0;
+            width:0;
+            height:2px;
+            background:var(--accent);
+            transition:width 0.3s;
+        } 
+        
+        nav ul li a:hover::after{
+            width:100%;
+        } 
+        
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1100;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 79, 121, 0.95);
+            min-width: 200px;
+            display: none;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        
+        nav ul li:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-menu li {
+            margin-bottom: 1px;
+        }
+        
+        .dropdown-menu li a {
+            padding: 10px 15px;
+            display: block;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero{
+            text-align:center;
+            padding:120px 20px 60px;
+            position:relative;
+            overflow:hidden;
+            background:url('../pic/19.png') center/cover no-repeat, rgba(30, 79, 121, 0.95);
+            color: white;
+            margin-bottom: 50px;
+        } 
+        
+        .hero h1{
+            font-size:3.5rem;
+            margin-bottom:20px;
+            color: var(--accent);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        } 
+        
+        .hero p{
+            font-size:1.2rem;
+            max-width:700px;
+            margin:0 auto 30px;
+            line-height:1.8;
+            color: rgba(255,255,255,0.9);
+        } 
+        
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: all 0.3s ease;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .timeline-date {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-version {
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .timeline-content li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .update-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-top: 5px;
+        }
+        
+        .tag-feature {
+            background: rgba(30, 78, 121, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .tag-fix {
+            background: rgba(198, 40, 40, 0.1);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+        }
+        
+        .tag-improvement {
+            background: rgba(245, 166, 35, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 4px var(--primary), var(--shadow);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -60px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 20px;
+                left: 0 !important;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-icon {
+                left: 20px !important;
+                right: auto !important;
+            }
+        }
+        
+        .changelog-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            margin: 5px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .changelog-header {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .changelog-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .changelog-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .changelog-header p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+        
+        footer{
+            background:#0d2335;
+            color:rgba(255,255,255,0.7);
+            padding:60px 0 130px;
+            margin-top: 80px;
+        } 
+        
+        .footer-content{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:40px;
+            margin-bottom:40px;
+        } 
+        
+        .footer-column h3{
+            color:white;
+            font-size:1.4rem;
+            margin-bottom:20px;
+            position:relative;
+            padding-bottom:10px;
+        } 
+        
+        .footer-column h3::after{
+            content:'';
+            position:absolute;
+            bottom:0;
+            left:0;
+            width:50px;
+            height:3px;
+            background:var(--accent);
+        } 
+        
+        .contact-info p{
+            margin-bottom:10px;
+            display:flex;
+            align-items:center;
+        } 
+        
+        .contact-info i{
+            margin-right:10px;
+            color:var(--accent);
+            width:20px;
+        }
+        .footer-column ul li a:hover {color: var(--accent) !important;transition: color 0.3s ease;}
+        
+        .social-links{
+            display:flex;
+            gap:15px;
+            margin-top:20px;
+        } 
+        
+        .social-links a{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:40px;
+            height:40px;
+            background:rgba(255,255,255,0.1);
+            border-radius:50%;
+            color:white;
+            text-decoration:none;
+            transition:all 0.3s;
+        } 
+        
+        .social-links a:hover{
+            background:var(--accent);
+            transform:translateY(-3px);
+        } 
+        
+        .copyright{
+            text-align:center;
+            padding-top:30px;
+            border-top:1px solid rgba(255,255,255,0.1);
+            font-size:.9rem;
+        } 
+        
+        @media (max-width:992px){
+            .hero h1{font-size:2.9rem}
+            .hero h1 span{font-size:3.4rem}
+            .about-content{flex-direction:column} 
+            .main-content p{font-size: 0.8rem;}
+            
+            .hamburger { display: block; }
+            nav ul { 
+                position: absolute; 
+                top: 100%; 
+                left: 0; 
+                right: 0; 
+                background: linear-gradient(135deg,var(--primary) 0%,rgb(13,44,74) 100%); 
+                flex-direction: column; 
+                padding: 0.8rem 0; 
+                display: none; 
+                z-index: 999; 
+            }
+            nav ul.active { display: flex; }
+            nav ul li { 
+                margin: 0; 
+                padding: 0.4rem 0; 
+                width: 100%; 
+                text-align: center; 
+                font-size: 0.85rem; 
+                line-height: 0.5; 
+            }
+            nav ul li.more-active .dropdown-menu { display: block; }
+            nav ul li.more-active .arrow-icon { transform: rotate(180deg); }
+            .arrow-icon { transition: transform 0.3s ease; }
+            .dropdown-menu { 
+                position: static; 
+                background: rgba(30, 79, 121, 0.95); 
+                box-shadow: none; 
+                width: 100%; 
+                margin-top: 5px; 
+            }
+            .dropdown-menu li a { padding: 6px 15px; font-size: 0.84rem; line-height: 0.49; }
+            nav ul { animation: menuSlide 0.3s ease; }
+            @keyframes menuSlide { 
+                from { transform: translateY(-10px); opacity: 0; } 
+                to { transform: translateY(0); opacity: 1; } 
+            }
+            nav ul li.more-active .dropdown-menu { animation: dropdownFade 0.3s ease; }
+            @keyframes dropdownFade { 
+                from { opacity: 0; transform: scaleY(0.9); } 
+                to { opacity: 1; transform: scaleY(1); } 
+            }
+        }
+        
+        @media (max-width:768px){
+            header {padding: 0.5rem 1rem;}
+            .nav-container{flex-direction:column} 
+            nav ul{margin-top:15px}
+            nav ul li{margin-left:15px;margin-right:15px; font-size: 0.8rem;}
+            .hero h1{font-size:2.4rem}
+            .hero h1 span{font-size:2.9rem}
+            .hero p{font-size:1.1rem}
+            section{padding:70px 0}
+        }
+        
+        @media (max-width:576px){
+            .hero h1{font-size:1.9rem}
+            .hero h1 span{font-size:2.4rem}
+            .section-title h2{font-size:1.9rem}
+            nav ul{flex-wrap:wrap;justify-content:center}
+        }
+    </style>
+</head>
+<body>
+    <a id="top" style="display:block;height:60px;"></a>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="../pic/1.png" alt="Logo" class="logo-icon">
+                <div class="logo-text">沭中我爱你™</div>
+            </div>
+            <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="https://sz.hcbu.cn">主页</a></li>
+                    <li><a href="#footer">直达底部</a></li>
+                    <li><a href="https://sz.hcbu.cn/song" target="_blank">校歌播放</a></li>
+                    <li><a href="https://sz.hcbu.cn/map" target="_blank">沭中详情</a></li>
+                    <li><a href="https://sz.hcbu.cn/support" target="_blank">支持与鸣谢</a></li>
+                    <li><a href="https://sz.hcbu.cn/about" target="_blank">关于我们</a></li>
+                    <li><a href="https://sz.hcbu.cn/chat" target="_blank">AI对话</a></li>
+                    <li><a href="https://blog.hcbu.cn" target="_blank">洪畅博客</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <div class="container">
+            <h1>网站更新日志</h1>
+            <p>记录每一次进步，见证沭中我爱你网站的成长历程</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="changelog-header">
+            <h2>版本更新历史</h2>
+            <p>我们持续改进网站功能与用户体验，以下是我们的更新记录。</p>
+            
+            <div class="changelog-filter">
+                <button class="filter-btn active" data-filter="all">全部更新</button>
+                <button class="filter-btn" data-filter="feature">新功能</button>
+                <button class="filter-btn" data-filter="improvement">优化</button>
+                <button class="filter-btn" data-filter="fix">修复</button>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item" data-tags="feature improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2026年5月2日</span>
+                    <h3>Q<span class="timeline-version">v5.0</span></h3>
+                    <ul>
+                        <li>重写代码</li>
+                        <li>用Vercel托管到sz.hcbu.cn上</li>
+                        <li>将css,js与html分离</li>
+                        <li>删去无效代码，优化代码</li>
+                        <li>提交死链</li>
+                        <li>修改部分内容</li>
+                        <li>将图片由绝对路径改为相对路径，便于迁移与本地部署</li>
+                        <li>实现迁移和重定向</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fab fa-x"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月30日</span>
+                    <h3>日常维护<span class="timeline-version">v4.2</span></h3>
+                    <ul>
+                        <li>优化服务器文件结构，去掉了页面html后缀</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fa fa-american-sign-language-interpreting"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年8月11日</span>
+                    <h3>K <span class="timeline-version">v4.1</span></h3>
+                    <ul>
+                        <li>主页增加音乐模块</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fa fa-thumbs-up"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年8月9日</span>
+                    <h3>W <span class="timeline-version">v3.3</span></h3>
+                    <ul>
+                        <li>增加洪畅博客网站</li>
+                        <li>未来不打算赛博乞讨</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年8月1日</span>
+                    <h3>W <span class="timeline-version">v3.2</span></h3>
+                    <ul>
+                        <li>图片放大后可以看到它的名字</li>
+                        <li>沭中详情页面已完工</li>
+                        <li>（百度、搜狗、360怎么不收录这个网站）</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="improvement fix">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月30日</span>
+                    <h3>？ <span class="timeline-version">v3.1</span></h3>
+                    <ul>
+                        <li>已成功提交百度</li>
+                        <li>增加AI头像</li>
+                        <li>允许AI使用emoji和颜文字</li>
+                        <li>修复移动端无法正确跳转B站的问题</li>
+                        <li>修复AI不知道时间、日期、星期几的问题</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                        <span class="update-tag tag-fix">修复</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月29日</span>
+                    <h3>全面更新 <span class="timeline-version">v3.0</span></h3>
+                    <ul>
+                        <li>增加沭中详情页面，可在线看地图</li>
+                        <li>增加AI对话页面</li>
+                        <li>主页图片可点击看大图</li>
+                        <li>校歌存在感增强</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-print"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月28日</span>
+                    <h3>网站收录与其他 <span class="timeline-version">v2.1</span></h3>
+                    <ul>
+                        <li>已被Bing和Google收录</li>
+                        <li>360搜索和搜狗搜索正在争取中</li>
+                        <li>正与百度争取ing</li>
+                        <li>使校歌歌词居中显示</li>
+                        <li>给快速链接增加动画效果</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月27日</span>
+                    <h3>更新日志页面 <span class="timeline-version">v2.0</span></h3>
+                    <ul>
+                        <li>实现全新的更新日志页面</li>
+                        <li>采用时间线布局展示历史版本更新</li>
+                        <li>添加更新类型标签和筛选功能</li>
+                        <li>增加访客统计功能</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月26日</span>
+                    <h3>标题没想好 <span class="timeline-version">v1.7</span></h3>
+                    <ul>
+                        <li>优化移动端双指缩放操作</li>
+                        <li>去除死链和无用代码</li>
+                        <li>改错别字和部分内容</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="improvement fix">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月24日</span>
+                    <h3>性能优化更新 <span class="timeline-version">v1.6</span></h3>
+                    <ul>
+                        <li>优化网站核心脚本，提升加载速度</li>
+                        <li>修复校歌播放器在平板电脑上的兼容性问题</li>
+                        <li>（读《红楼梦》）</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                        <span class="update-tag tag-fix">修复</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="fix improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月22日</span>
+                    <h3>维护更新 <span class="timeline-version">v1.5</span></h3>
+                    <ul>
+                        <li>修复页脚在移动端的显示问题</li>
+                        <li>优化关于我们页面的响应式布局</li>
+                        <li>解决校歌播放器的页面拥挤问题</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-fix">修复</span>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月21日</span>
+                    <h3>N <span class="timeline-version">v1.4</span></h3>
+                    <ul>
+                        <li>标注资料出处</li>
+                        <li>去除图片水印</li>
+                        <li>（吃了好吃的荔枝）</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+            <div class="timeline-item" data-tags="improvement">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月20日</span>
+                    <h3>用户体验优化 <span class="timeline-version">v1.3</span></h3>
+                    <ul>
+                        <li>优化图片加载速度</li>
+                        <li>改进移动端导航菜单的响应式设计</li>
+                        <li>添加关于我们的页面</li>
+                        <li>添加联系邮箱</li>
+                        <li>(去 tutoring class )</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-improvement">优化</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月4日</span>
+                    <h3>校歌与其他 <span class="timeline-version">v1.2</span></h3>
+                    <ul>
+                        <li>添加校歌在线播放功能</li>
+                        <li>提供校歌滚动歌词功能</li>
+                        <li>添加《用户协议》和《隐私政策》</li>
+                        <li>完成ICP备案</li>
+                        <li>增加B站联系方式</li>
+                        <li>（查中考成绩）</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="fix">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月2日</span>
+                    <h3>移动端问题修复 <span class="timeline-version">v1.1</span></h3>
+                    <ul>
+                        <li>修复移动端的文字与图片排版问题</li>
+                        <li>修复移动端的触摸点击问题</li>
+                        <li>修复移动端的二级菜单无法展开问题</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-fix">修复</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-tags="feature">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025年7月1日</span>
+                    <h3>网站正式上线 <span class="timeline-version">v1.0</span></h3>
+                    <ul>
+                        <li>包含首页、支持与鸣谢等核心页面</li>
+                        <li>实现响应式设计，适配多种设备</li>
+                        <li>申请网站安全证书</li>
+                    </ul>
+                    <div>
+                        <span class="update-tag tag-feature">新功能</span>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>沭中我爱你</h3>
+                    <p>传承沭中精神，弘扬沭中文化，展现沭中风采</p>
+                    <div class="social-links">
+    <a id="bilibili-link" href="https://space.bilibili.com/3546923357178301" target="_blank"><i class="fab fa-bilibili"></i></a>
+    <a href="https://github.com/hcbug" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://x.com/hcbugx" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://youtube.com/@hcbug" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+                </div>
+                <div class="footer-column">
+                    <h3>联系方式</h3>
+                    <div class="contact-info">
+                             <p><i class="fas fa-envelope"></i> szwain@126.com</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+            <h3>快速链接</h3>
+            <ul style="list-style:none; display: flex; flex-wrap: wrap;">
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="#top" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">回到顶部</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/support" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">支持与鸣谢</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/index" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">回到主页</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/about" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">关于我们</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/song" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">校歌播放</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/chat" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">AI对话</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/map" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">沭中详情</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">洪畅博客</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+            <div class="copyright">
+            <p><a href="https://sz.hcbu.cn/user" style="color: rgb(255, 255, 255);">《用户协议》</a> | <a href="https://sz.hcbu.cn/privacy" style="color: rgb(255, 255, 255);">《隐私政策》</a></p>
+            <p>由<a href="https://www.bt.cn" style="color: rgba(255,255,255,0.7);" target="_blank">宝塔</a>Windows面板维护管理并由<a href="https://www.cloudflare.com/" style="color: rgba(255,255,255,0.7);" target="_blank">Cloudflare</a>提供保护、<a href="https://vercel.com" style="color: rgba(255,255,255,0.7);" target="_blank">Vercel</a>提供支持
+            <p>Copyright © 2025-2026 洪畅. All Rights Reserved.</p>
+        </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 滚动时导航栏效果
+        window.addEventListener('scroll',function(){
+            const header=document.querySelector('header');
+            if(window.scrollY>50){
+                header.style.padding='0.2rem 0';
+                header.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';
+            }else{
+                header.style.padding='0.5rem 0';
+                header.style.boxShadow='none';
+            }
+        });
+        
+        // 更新日志筛选功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新按钮激活状态
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 筛选时间线项目
+                    timelineItems.forEach(item => {
+                        if (filter === 'all') {
+                            item.style.display = 'block';
+                        } else {
+                            const tags = item.getAttribute('data-tags');
+                            if (tags.includes(filter)) {
+                                item.style.display = 'block';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});});});
+        
+        // 汉堡菜单功能
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.has-dropdown .more-link').forEach(item => {
+            item.addEventListener('click', function (e) {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    const parentLi = this.parentElement;
+                    parentLi.classList.toggle('more-active');
+                }
+            });
+        });
+        
+        document.addEventListener('click', function (e) {
+            if (window.innerWidth <= 992) {
+                if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                }
+                if (!e.target.closest('.dropdown-menu') && !e.target.closest('.more-link')) {
+                    document.querySelectorAll('nav ul li').forEach(li => li.classList.remove('more-active'));
+                }
+            }
+        });
+        
+
+	xhr.onreadystatechange = function() {
+    	if (this.readyState === XMLHttpRequest.DONE && this.status === 200) {
+    	}
+	}
+    var current_url = window.location.href;
+	xhr.send(current_url);
+	// B站链接响应式处理
+    document.addEventListener('DOMContentLoaded', function() {
+        const bilibiliLink = document.getElementById('bilibili-link');
+        if (bilibiliLink) {
+            bilibiliLink.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    window.open('https://m.bilibili.com/space/3546923357178301', '_blank');
+                }
+            });
+        }
+    });
+    </script>
+</html>

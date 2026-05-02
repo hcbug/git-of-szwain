@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - 页面未找到</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="./pic/favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e4e79',
+            secondary: '#1e4e79',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .bg-pattern {
+        background-image: radial-gradient(#1e4e79 0.5px, transparent 0.5px), radial-gradient(#1e4e79 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+        background-position: 0 0, 10px 10px;
+        opacity: 0.05;
+      }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+  <!-- 背景装饰 -->
+  <div class="fixed inset-0 bg-pattern pointer-events-none"></div>
+  
+  <!-- 主内容 -->
+  <main class="flex-grow flex flex-col items-center justify-center px-4 py-12 relative z-10">
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-500 hover:shadow-2xl">
+      <!-- 顶部装饰条 -->
+      <div class="h-2 bg-gradient-to-r from-primary to-primary/70"></div>
+      
+      <div class="p-8 md:p-12 text-center">
+        <!-- 404 图形 -->
+        <div class="relative mb-8">
+          <div class="inline-block text-[clamp(100px,20vw,180px)] font-bold text-primary/10 leading-none">404</div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i class="fa fa-compass text-primary text-[clamp(60px,12vw,100px)] animate-float"></i>
+          </div>
+        </div>
+        
+        <!-- 标题和描述 -->
+        <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-gray-800 mb-4 text-shadow">页面未找到</h1>
+        <p class="text-gray-600 text-lg md:text-xl mb-8 max-w-xl mx-auto">您访问的页面好像已经消失在网络的某个角落了。<br>别担心，我们可以帮您找到回家的路。</p>
+        
+        <!-- 按钮组 -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+          <a href="/" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+            <i class="fa fa-home"></i>
+            <span>返回首页</span>
+          </a>
+          <a href="javascript:history.back()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+            <i class="fa fa-arrow-left"></i>
+            <span>返回上一页</span>
+          </a>
+        </div>
+        
+        <!-- 底部链接 -->
+        <div class="text-sm text-gray-500 animate-pulse-slow">
+          <p>Power by <a class="text-secondary hover:text-secondary/80 font-medium transition-colors duration-300" href="https://www.bt.cn/?from=404" target="_blank">堡塔 (免费，高效和安全的托管控制面板)</a></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 装饰元素 -->
+    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary/5 rounded-full blur-3xl"></div>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="py-6 text-center text-gray-500 text-sm relative z-10">
+    <p>Copyright © 2025-2026 <a href="https://sz.hcbu.cn" style="color: #1e4e79;">沭中我爱你</a> | 洪畅 © 版权所有</p>
+  </footer>
+
+  <script>
+    // 添加页面加载动画
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('opacity-100');
+      document.body.classList.remove('opacity-0');
+    });
+  </script>
+</body>
+</html>

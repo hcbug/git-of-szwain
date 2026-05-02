@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>沭中我爱你 - 校歌</title>
+    <link rel="icon" href="../pic/favicon.ico" type="image/x-icon"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #1e4e79;
+            color: #ccc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 500px;
+            padding: 0 10px;
+            overflow: hidden;
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .container ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .container ul li {
+            width: 100%;
+            height: 50px;
+            line-height: 31px;
+            color: #cccccc;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container ul li.active {
+            color: #ffffff;
+            font-size: 22px;
+            transform: scale(1.2);
+        }
+        audio{
+            width: 400px;
+            max-width: 400px;
+        }
+        footer {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1e4e79;
+            color: #ffffffb3;
+            padding: 15px;
+            font-size: 14px;
+            box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.2);
+        }
+        @media (max-width: 992px) {
+             h1 {
+                font-size: 1.5rem;
+            }
+             h1 span {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 500px) {
+    .container {
+        height: 300px;
+    }
+
+    .container ul li {
+        font-size: 16px;
+        height: 30px;
+        line-height: 22px;
+    }
+
+    .container ul li.active {
+        font-size: 18px;
+        transform: scale(1.1);
+    }
+}
+    </style>
+</head>
+<body>
+    <header style="text-align: center; color: #f5a623; margin: 20px 0;">
+        <h1>ㅤ</h1>
+        <h1>ㅤ</h1>
+        <h1>ㅤ</h1>
+        <h1>《沭中，你是一支唱不完的歌》</h1>
+    <audio controls src="https://sz.hcbu.cn/沭中，你是一支唱不完的歌.mp3"></audio>
+    <h1>ㅤ</h1>
+    <div class="container">
+        <ul></ul>
+    </div>
+    </header>
+    <script>
+        const Lrc = `[00:00.01]作词：徐明
+[00:03.33]作曲：朱南溪
+[00:06.66]版权：沭阳高级中学
+[00:09.99]
+[00:14.60]我们来唱支歌
+[00:18.00]唱支赞美沭中的歌
+[00:25.00]柴米河闪着金波
+[00:28.70]像母亲把我们哺育
+[00:35.80]我们在硝烟中求知
+[00:39.20]我们用双手垒起课桌
+[00:42.90]在那淮海平原把抗日的道理传播
+[00:49.50]把抗日的道理传播
+[00:53.10]啊——啊——亲爱的沭中
+[01:00.50]你是我们少年成长的摇篮
+[01:07.40]啊——啊——亲爱的沭中
+[01:15.00]你是一支唱不完的歌
+[01:18.10]你是一支唱不完的歌
+[01:25.50]
+[01:39.70]我们来唱支歌
+[01:43.10]唱支赞美沭中的歌
+[01:50.20]烽火中历尽艰辛
+[01:53.90]把火热的青春献给祖国
+[02:01.00]撒向那四方的桃李
+[02:04.40]已结出累累硕果
+[02:08.10]像那星星在祖国大地上闪烁
+[02:14.70]在大地上闪烁
+[02:18.20]啊——啊——亲爱的沭中
+[02:25.50]你是我们少年成长的摇篮
+[02:32.20]啊——啊——亲爱的沭中
+[02:39.90]你是一支唱不完的歌
+[02:43.30]你是一支唱不完的歌
+[02:52.30]`;
+
+        // 解析 LRC 函数
+        function parseLrc(lrcString) {
+            const lines = lrcString.trim().split(/\r?\n/);
+            const result = [];
+
+            for (let line of lines) {
+                const timeMatch = line.match(/\[(\d{2}:\d{2}\.\d{2,3})\]/);
+                if (!timeMatch) continue;
+
+                const timeStr = timeMatch[1];
+                const words = line.replace(`[${timeStr}]`, '').trim();
+
+                const [minutes, seconds] = timeStr.split(':').map(Number);
+                const totalTime = minutes * 60 + seconds;
+
+                result.push({
+                    times: totalTime,
+                    words: words
+                });
+            }
+
+            return result;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var doms = {
+                audio: document.querySelector("audio"),
+                ul: document.querySelector(".container ul"),
+                container: document.querySelector(".container")
+            };
+
+            function generateLrc() {
+                const lrcArr = parseLrc(Lrc);
+                var frag = document.createDocumentFragment();
+                for (let i = 0; i < lrcArr.length; i++) {
+                    var li = document.createElement("li");
+                    li.textContent = lrcArr[i].words;
+                    frag.appendChild(li);
+                }
+                doms.ul.appendChild(frag);
+                return lrcArr;
+            }
+
+            const lrcArr = generateLrc();
+
+            function findIndex() {
+                var currentTime = doms.audio.currentTime;
+                var index = lrcArr.findIndex((e) => e.times > currentTime);
+                if (index === -1) {
+                    index = lrcArr.length;
+                }
+                return index - 1;
+            }
+
+            let currentActiveLi = null;
+
+            function setOffset() {
+                var index = findIndex();
+                if (index < 0 || index >= lrcArr.length) return;
+                const containerHeight = doms.container.clientHeight;
+                const firstLi = doms.ul.children[0];
+                if (!firstLi) return;
+                const liHeight = firstLi.clientHeight;
+                const maxOffset = doms.ul.clientHeight - containerHeight;
+                let offset = liHeight * index + liHeight / 2 - containerHeight / 2;
+                if (offset < 0) {
+                    offset = 0;
+                } else if (offset > maxOffset) {
+                    offset = maxOffset;
+                }
+                doms.ul.style.transform = `translateY(-${offset}px)`;
+                if (currentActiveLi) {
+                    currentActiveLi.classList.remove("active");
+                }
+                const newActiveLi = doms.ul.children[index];
+                if (newActiveLi) {
+                    newActiveLi.classList.add("active");
+                    currentActiveLi = newActiveLi;
+                }
+            }
+            doms.audio.addEventListener("timeupdate", setOffset);
+        });
+        function hasUserAgreed() {
+    return localStorage.getItem('userAgreed') === 'true';
+  }
+
+	xhr.onreadystatechange = function() {
+    	if (this.readyState === XMLHttpRequest.DONE && this.status === 200) {
+    	}
+	}
+    var current_url = window.location.href;
+	xhr.send(current_url);
+    </script>
+    <footer style="text-align: center; color: #ffffffb3; margin-top: 20px; padding: 10px;">
+        <p><a href="https://sz.hcbu.cn/user" style="color: rgb(255, 255, 255);">《用户协议》</a> | <a href="https://sz.hcbu.cn/privacy" style="color: rgb(255, 255, 255);">《隐私政策》</a></p>
+            <p>由<a href="https://www.bt.cn" style="color: rgba(255,255,255,0.7);" target="_blank">宝塔</a>Windows面板维护管理并由<a href="https://www.cloudflare.com/" style="color: rgba(255,255,255,0.7);" target="_blank">Cloudflare</a>提供保护、<a href="https://vercel.com" style="color: rgba(255,255,255,0.7);" target="_blank">Vercel</a>提供支持</p>
+            <p>Copyright © 2025-2026 洪畅. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

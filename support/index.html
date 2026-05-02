@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沭中我爱你 - 支持与致谢</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../pic/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>*{margin:0;padding:0;box-sizing:border-box;} :root{--primary:#1e4e79;--secondary:#c62828;--accent:#f5a623;--light:#f8f9fa;--dark:#333;--shadow:0 4px 12px rgba(0,0,0,0.1);} 
+    body{font-family:'Roboto','Microsoft YaHei',sans-serif;line-height:1.6;color:#333;background-color:#fff;overflow-x:hidden} 
+    header{background:linear-gradient(135deg,var(--primary) 0%,rgb(13,44,74) 100%);color:white;padding:1rem;position:fixed;width:100%;top:0;z-index:1000;box-shadow:var(--shadow)} 
+    .container{width:90%;max-width:1200px;margin:0 auto;padding:0 15px} 
+    .nav-container{display:flex;justify-content:space-between;align-items:center} 
+    .logo{display:flex;align-items:center} 
+    .logo-icon{width:40px;height:auto;margin-right:10px} 
+    .logo-text{font-family:'Noto Serif SC',serif;font-size:1.8rem;font-weight:700;color:white;margin-left:10px;text-shadow:1px 1px 3px rgba(0,0,0,0.3)} 
+    nav ul{display:flex;list-style:none} 
+    nav ul li{margin-left:1.8rem} 
+    nav ul li a{color:white;text-decoration:none;font-weight:500;font-size:1.1rem;transition:color 0.3s;position:relative;padding-bottom:5px} 
+    nav ul li a:hover{color:var(--accent)} 
+    nav ul li a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width 0.3s} 
+    nav ul li a:hover::after{width:100%} 
+    .hero{text-align:center;padding:80px 20px;position:relative;overflow:hidden} 
+    .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,247,255,0.1) 0%,transparent 70%);z-index:-1;animation:rotate 30s linear infinite} 
+    .footer-column ul li a:hover {color: var(--accent) !important;transition: color 0.3s ease;}
+    @keyframes rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}} 
+    .hero h1{font-size:3.5rem;margin-bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 2s ease-in-out infinite alternate} 
+    @keyframes glow{from{text-shadow:0 0 10px rgba(0,247,255,0.5)}to{text-shadow:0 0 20px rgba(0,247,255,0.8),0 0 30px rgba(0,247,255,0.6)}} 
+    .hero p{font-size:1.2rem;max-width:700px;margin:0 auto 30px;line-height:1.8;color:rgb(30,78,121)} 
+    .main-content{background:rgb(30,78,121);backdrop-filter:blur(10px);border-radius:15px;padding:40px;margin:50px auto;max-width:900px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:1px solid rgba(0,247,255,0.2)} 
+    .main-content h2{font-size:1.5rem;margin-bottom:25px;color:var(--accent);position:relative;display:inline-block} 
+    .main-content h2::after{content:'';position:absolute;bottom:-10px;left:0;width:60px;height:3px;background:var(--accent);border-radius:3px} 
+    .main-content p{font-size:1.1rem;line-height:1.8;margin-bottom:20px;color:rgb(255,255,255)} 
+    .main-content .highlight{color:var(--accent);font-weight:800} 
+    .features{display:flex;flex-wrap:wrap;gap:30px;margin-top:50px} 
+    .feature-card{flex:1;min-width:200px;background:rgba(20,18,45,0.7);border-radius:12px;padding:20px;border:1px solid rgba(0,247,255,0.2);transition:transform 0.3s ease,box-shadow 0.3s ease} 
+    .feature-card:hover{transform:translateY(-10px);box-shadow:0 10px 25px rgba(0,247,255,0.2)} 
+    .feature-card i{font-size:2.5rem;color:var(--accent);margin-bottom:20px} 
+    .feature-card h3{font-size:1.5rem;margin-bottom:15px;color:var(--text)} 
+    .feature-card p{color:rgba(255,255,255,0.7)} 
+    footer{background:#0d2335;color:rgba(255,255,255,0.7);padding:60px 0 130px} 
+    .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px} 
+    .footer-column h3{color:white;font-size:1.4rem;margin-bottom:20px;position:relative;padding-bottom:10px} 
+    .footer-column h3::after{content:'';position:absolute;bottom:0;left:0;width:50px;height:3px;background:var(--accent)} 
+    .contact-info p{margin-bottom:10px;display:flex;align-items:center} 
+    .contact-info i{margin-right:10px;color:var(--accent);width:20px} 
+    .social-links{display:flex;gap:15px;margin-top:20px} 
+    .social-links a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:white;text-decoration:none;transition:all 0.3s} 
+    .social-links a:hover{background:var(--accent);transform:translateY(-3px)} 
+    .copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,0.1);font-size:.9rem} 
+    @media (max-width:992px){.hero h1{font-size:2.9rem}.hero h1 span{font-size:3.4rem}.about-content{flex-direction:column} .main-content p{font-size: 0.8rem;}}
+    @media (max-width:768px){header {padding: 0.5rem 1rem;}.nav-container{flex-direction:column} nav ul{margin-top:15px}nav ul li{margin-left:15px;margin-right:15px; font-size: 0.8rem;}.hero h1{font-size:2.4rem}.hero h1 span{font-size:2.9rem}.hero p{font-size:1.1rem}section{padding:70px 0}}
+    @media (max-width:576px){.hero h1{font-size:1.9rem}.hero h1 span{font-size:2.4rem}.section-title h2{font-size:1.9rem}nav ul{flex-wrap:wrap;justify-content:center}}
+    </style>
+</head>
+<body>
+    <a id="top" style="display:block;height:60px;"></a>
+    <header><div class="container nav-container"><div class="logo"><img src="../pic/1.png" alt="Logo" class="logo-icon"><div class="logo-text">沭中我爱你™</div></div><nav><ul><li><a href="https://sz.hcbu.cn">主页</a></li></ul></nav></div></header>
+    <div class="content"><div class="container"><div class="main-content">
+        <h2>支持与鸣谢</h2>
+        <p>代码：<a href="https://deepseek.com" style="color:#f5a623" target="_blank">DeepSeek R1</a>，<a href="https://tongyi.aliyun.com/lingma" style="color:#f5a623" target="_blank">通义灵码</a></p>
+        <p>内容：<a href="https://deepseek.com" style="color:#f5a623" target="_blank">DeepSeek R1</a>，<a href="https://www.doubao.com" style="color:#f5a623" target="_blank">豆包</a>，<a href="https://tieba.baidu.com" style="color:#f5a623" target="_blank">百度贴吧</a></p>
+        <p>Logo生成、图片去水印、图片变清晰：<a href="https://www.doubao.com" style="color:#f5a623" target="_blank">豆包</a></p>
+        <p>校验：<a href="http://baike.baidu.com/l/dleUXDxf?bk_share=copy&fr=copy#" style="color:#f5a623" target="_blank">百度百科</a>，<a href="https://tieba.baidu.com/f?kw=沭阳高级中学" style="color:#f5a623" target="_blank">百度贴吧</a></p>
+        <p>校歌音频：<a href="https://v.youku.com/v_show/id_XNjc4NjkwOTY=.html" style="color:#f5a623" target="_blank">优酷</a>，（<a href="https://mp.weixin.qq.com/s/AKOwu9AZuPFnHbjwOHtjtw" style="color:#f5a623" target="_blank">MV地址</a>）</p>
+        <p>图片：<a href="http://baike.baidu.com/l/dleUXDxf?bk_share=copy&fr=copy#" style="color:#f5a623" target="_blank">百度百科</a>，<a href="https://tieba.baidu.com/f?kw=沭阳高级中学&ie=utf-8&tab=album" style="color:#f5a623" target="_blank">百度贴吧</a>，<a href="https://map.baidu.com/poi/江苏省沭阳高级中学/@13224714.5063679,4022835.74788435,18z?uid=d5d9b13f36840195a8059d8c&ugc_type=3&ugc_ver=1&device_ratio=1&compat=1&pcevaname=pc4.1&querytype=detailConInfo&da_src=shareurl" style="color:#f5a623" target="_blank">百度地图</a></p>
+        <p>在线地图：<a href="https://map.baidu.com" style="color:#f5a623" target="_blank">百度地图</a></p>
+        <p>AI api：<a href="https://xinghuo.xfyun.cn" style="color:#f5a623" target="_blank">讯飞Spark Lite</a></p>
+        <p>博客网站搭建：<a href="https://wordpress.org" style="color:#f5a623" target="_blank">WordPress</a></p>
+        <p>域名注册商：<a href="https://cloud.tencent.com" style="color:#f5a623" target="_blank">腾讯云计算（北京）有限责任公司</a></p>
+        <p>DNS服务器：<a href="https://cloud.tencent.com/product/dnspod" style="color:#f5a623" target="_blank">腾讯云</a></p>
+        <p>服务器、网络运营商：<a href="https://aws.amazon.com" style="color:#f5a623" target="_blank">亚马逊云</a></p>
+        <p>财政支出、域名实名认证：my mom</p>
+        <p>托管：<a href="https://vercel.com" style="color:#f5a623" target="_blank">Vercel</a></p>
+        <p>部署：<a href="https://github.com" style="color:#f5a623" target="_blank">Github</a></p>
+        <p>语言：HTML, CSS3 Sass, Javascript</p>
+        <p>图标：<a href="https://fontawesome.com" style="color:#f5a623" target="_blank">FontAwesome</a></p>
+        <p>CDN：<a href="https://www.cloudflare.com" style="color:#f5a623" target="_blank">Cloudflare</a></p>
+        <p>校友墙搭建：<a href="https://lovecards.cn" style="color:#f5a623" target="_blank">LoveCards</a></p>
+        <p>音乐与插件：<a href="https://music.163.com" style="color:#f5a623" target="_blank">网易云音乐</a>，<a href="https://musicplayer.xfyun.club/" style="color:#f5a623" target="_blank">小枫音乐播放器</a></p>
+        <p>还有许多使用过的工具无法一一列举，这里表示一并感谢。</p>
+    </div></div></div>
+    <footer><div class="container"><div class="footer-content"><div class="footer-column"><h3>沭中我爱你</h3><p>传承沭中精神，弘扬沭中文化，展现沭中风采</p><div class="social-links">
+    <a id="bilibili-link" href="https://space.bilibili.com/3546923357178301" target="_blank"><i class="fab fa-bilibili"></i></a>
+    <a href="https://github.com/hcbug" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://x.com/hcbugx" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://youtube.com/@hcbug" target="_blank"><i class="fab fa-youtube"></i></a>
+</div></div><div class="footer-column"><h3>联系方式</h3><div class="contact-info"><p><i class="fas fa-envelope"></i> szwain@126.com</p></div></div>
+    <div class="footer-column">
+            <h3>快速链接</h3>
+            <ul style="list-style:none; display: flex; flex-wrap: wrap;">
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">回到主页</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/about" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">关于我们</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/song" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">校歌播放</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/chat" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">AI对话</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/map" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">沭中详情</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://sz.hcbu.cn/changelog" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">更新日志</a>
+                </li>
+                <li style="margin-bottom:10px; width: 50%;">
+                    <a href="https://blog.hcbu.cn" style="color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.3s">洪畅博客</a>
+                </li>
+            </ul>
+        </div>
+    </div><div class="copyright">
+            <p><a href="https://sz.hcbu.cn/user" style="color: rgb(255, 255, 255);">《用户协议》</a> | <a href="https://sz.hcbu.cn/privacy" style="color: rgb(255, 255, 255);">《隐私政策》</a></p>
+            <p>由<a href="https://www.bt.cn" style="color: rgba(255,255,255,0.7);" target="_blank">宝塔</a>Windows面板维护管理并由<a href="https://www.cloudflare.com/" style="color: rgba(255,255,255,0.7);" target="_blank">Cloudflare</a>提供保护、<a href="https://vercel.com" style="color: rgba(255,255,255,0.7);" target="_blank">Vercel</a>提供支持
+            <p>Copyright © 2025-2026 洪畅. All Rights Reserved.</p>
+        </div></div></footer>
+    <script>
+        function hasUserAgreed() {
+    return localStorage.getItem('userAgreed') === 'true';
+  }
+
+	xhr.onreadystatechange = function() {
+    	if (this.readyState === XMLHttpRequest.DONE && this.status === 200) {
+    	}
+	}
+    var current_url = window.location.href;
+	xhr.send(current_url);
+	// B站链接响应式处理
+    document.addEventListener('DOMContentLoaded', function() {
+        const bilibiliLink = document.getElementById('bilibili-link');
+        if (bilibiliLink) {
+            bilibiliLink.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    window.open('https://m.bilibili.com/space/3546923357178301', '_blank');
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
