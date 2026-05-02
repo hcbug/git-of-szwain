@@ -56,6 +56,7 @@
 ├── common.js           # 全局通用脚本
 ├── index.html          # 根目录入口
 └── README.md           # 项目说明文档
+```
 ## 📄 许可证
 
 本项目采用 [MIT License](LICENSE) 开源协议。
